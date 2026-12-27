@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOIDFANGS.exe</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030405;color:white;
+ font-family:Consolas,monospace;
+ min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+ overflow:hidden
+}
+body:before{
+ content:"";position:fixed;inset:0;
+ pointer-events:none;
+ background:repeating-linear-gradient(
+ transparent,transparent 3px,#ffffff08 4px
+ )
+}
+.card{
+ width:92%;max-width:490px;
+ background:#080b0e;
+ border:1px solid #ff252550;
+ box-shadow:0 0 35px #ff000030;
+ padding:30px 23px;text-align:center;
+ position:relative;z-index:2
+}
+.logo{
+ color:#ff2525;font-size:29px;
+ font-weight:bold;letter-spacing:7px;
+ text-shadow:0 0 15px red;
+ animation:glitch 2s infinite
+}
+@keyframes glitch{
+ 0%,90%,100%{transform:translateX(0)}
+ 92%{transform:translateX(3px)}
+ 94%{transform:translateX(-3px)}
+}
+.status{color:#ff4545;font-size:10px;
+ letter-spacing:3px;margin-top:12px}
+.line{height:1px;background:#ff303040;margin:22px 0}
+.gift{font-size:75px;margin:20px}
+button{
+ background:#a90000;border:1px solid #ff4444;
+ color:white;padding:15px 25px;
+ font-family:inherit;font-weight:bold;
+ cursor:pointer;letter-spacing:2px
+}
+button:hover{background:red;box-shadow:0 0 25px red}
+.terminal{
+ background:#020403;border:1px solid #24402c;
+ text-align:left;padding:15px;font-size:11px;
+ line-height:2;color:#00ff72;margin:20px 0;
+ min-height:120px;overflow-wrap:anywhere
+}
+.warning{color:#ff3030;font-size:20px;font-weight:bold}
+.timer{
+ font-size:58px;font-weight:bold;color:#ff2525;
+ text-shadow:0 0 20px red;margin:15px
+}
+.hidden{display:none}
+.footer{color:#50565b;font-size:9px;
+ letter-spacing:2px;margin-top:25px}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<div class="logo">VOIDFANGS</div>
+<div class="status">◉ SYSTEM ONLINE // VOID NETWORK</div>
+<div class="line"></div>
+
+<section id="giftScreen">
+ <div class="gift">🎁</div>
+ <h2>CHRISTMAS DELIVERY</h2>
+ <p style="color:#92999d;font-size:13px">
+ A special gift has arrived for you.
+ </p>
+ <br>
+ <button onclick="openGift()">UNLOCK GIFT →</button>
+</section>
+
+<section id="prankScreen" class="hidden">
+
+ <div class="warning">⚠ SECURITY ALERT ⚠</div>
+
+ <div class="terminal" id="logs">
+ [SYSTEM] Initializing...<br>
+ [SYSTEM] VOIDFANGS interface loaded...
+ </div>
+
+ <h2 style="color:#ff3030">
+ YOUR ACCOUNT GRABBED BY
+ </h2>
+
+ <h2 style="
+ color:#ff2525;
+ font-size:23px;
+ text-shadow:0 0 15px red;
+ ">
+ !.. 𓆩𓏶𓆪 𝓥𝓸𝓲𝓭𝓕𝓪𝓷𝓰𝓼𓆪
+ </h2>
+
+ <p style="color:#ff5555;font-size:12px">
+ FICTIONAL COUNTDOWN
+ </p>
+
+ <div class="timer" id="timer">01:00</div>
+
+ <p style="color:#aaa;font-size:12px">
+ Simulation running...
+ </p>
+
+ <div class="footer">
+ VOIDFANGS NETWORK // 2026
+ </div>
+
+</section>
+</div>
+
+<script>
+let seconds=60;
+let started=false;
+
+const messages=[
+ "[SYSTEM] Loading VOIDFANGS interface...",
+ "[SYSTEM] Establishing simulated connection...",
+ "[SYSTEM] Running security simulation...",
+ "[SYSTEM] Generating fictional access logs...",
+ "[SYSTEM] Monitoring countdown...",
+ "[SYSTEM] Simulation active..."
+];
+
+function openGift(){
+ document.getElementById("giftScreen").classList.add("hidden");
+ document.getElementById("prankScreen").classList.remove("hidden");
+
+ if(started)return;
+ started=true;
+
+ const logs=document.getElementById("logs");
+ let index=0;
+
+ const logInterval=setInterval(()=>{
+  if(index>=messages.length){
+   clearInterval(logInterval);
+   return;
+  }
+  logs.innerHTML+="<br>"+messages[index];
+  index++;
+ },650);
+
+ const countdown=setInterval(()=>{
+  seconds--;
+
+  let m=Math.floor(seconds/60);
+  let s=seconds%60;
+
+  document.getElementById("timer").textContent=
+   String(m).padStart(2,"0")+":"+
+   String(s).padStart(2,"0");
+
+  if(seconds<=0){
+   clearInterval(countdown);
+   document.getElementById("timer").textContent="TIME UP!";
+   logs.innerHTML+="<br>[SYSTEM] Simulation complete.";
+  }
+ },1000);
+}
+</script>
+
+</body>
+</html>
